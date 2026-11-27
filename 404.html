@@ -4,10 +4,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moving...</title>
 <script>
-  // The tracker moved from the melaleuca-cart repo to the melaleuca-orders repo. Same page names, same links.
+  // Tracker moved from the melaleuca-cart repo to melaleuca-orders. Old page keys map to new ones.
+  var map = {
+    "72c32e26cf8618c5bff3": "ed9fee0751116a961e5b",
+    "8c08b5e47581cc22f423": "dc1d190022d9ce41a066",
+    "284a2bb57e56493a3339": "b6dfccc31747d3c017f2"
+  };
   var p = location.pathname;
-  if (p.indexOf("/melaleuca-cart/") === 0 || p === "/melaleuca-cart") {
-    location.replace("/melaleuca-orders/" + p.slice("/melaleuca-cart/".length) + location.search + location.hash);
+  if (p.indexOf("/melaleuca-cart/") === 0) {
+    var rest = p.slice("/melaleuca-cart/".length);
+    var parts = rest.split("/");
+    if (map[parts[0]]) parts[0] = map[parts[0]];
+    location.replace("/melaleuca-orders/" + parts.join("/") + location.search + location.hash);
   }
 </script>
 <p style="font-family:sans-serif;margin:2em">Page not found. <a href="/melaleuca-orders/">Tracker</a></p>
