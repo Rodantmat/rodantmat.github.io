@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving...</title>
+<script>
+  // The tracker moved from the melaleuca-cart repo to the melaleuca-orders repo. Same page names, same links.
+  var p = location.pathname;
+  if (p.indexOf("/melaleuca-cart/") === 0 || p === "/melaleuca-cart") {
+    location.replace("/melaleuca-orders/" + p.slice("/melaleuca-cart/".length) + location.search + location.hash);
+  }
+</script>
+<p style="font-family:sans-serif;margin:2em">Page not found. <a href="/melaleuca-orders/">Tracker</a></p>
